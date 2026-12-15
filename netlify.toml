@@ -1,0 +1,3 @@
+[build]
+  command = "base64 --decode assets/key-biscayne-cover.mp4.b64 > assets/key-biscayne-cover.mp4"
+  publish = "."

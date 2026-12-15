@@ -512,7 +512,7 @@ lang();posts();
  const queue=()=>{if(!tk){tk=true;requestAnimationFrame(paint)}};
  addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);paint()})();
 (()=>{const v=document.getElementById("coverVideo");if(!v||matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.connection?.saveData)return;
-fetch("assets/key-biscayne-cover.mp4.b64").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{const b=atob(t.trim()),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);v.src=URL.createObjectURL(new Blob([a],{type:"video/mp4"}));return v.play()}).catch(()=>{})})();
+v.src="assets/key-biscayne-cover.mp4";v.play().catch(()=>{})})();
 </script>
 </body>
 </html>
