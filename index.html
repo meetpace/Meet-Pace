@@ -73,10 +73,11 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .cover{margin-top:0}
 .cover video{height:calc(100svh - 72px);min-height:520px}
 .coverSub{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);width:100%;height:calc(100svh - 72px);min-height:520px;pointer-events:none}
-.hero .sub{margin:0;padding:0;border-top:0;display:block}
+.hero .sub{margin:0;padding:0;border-top:0;display:block;opacity:1}
 .hero .sub p{position:absolute;left:clamp(20px,5vw,48px);top:calc(clamp(20px,4vh,40px) + clamp(38px,5.4vw,76px)*2 + 18px);max-width:32ch;opacity:1;font-weight:500;color:var(--ink)}
 .hero .todayBtn{position:absolute;right:clamp(20px,5vw,48px);bottom:28px;pointer-events:auto}
 @media(max-width:760px){#heroIn{top:16px}.hero .top{gap:12px}.hero h1{font-size:27px}.mark{width:80px}.cover video{height:calc(100svh - 72px);min-height:500px}.coverSub{min-height:500px}.hero .sub p{top:88px;font-size:14px;line-height:1.45;max-width:240px}.hero .todayBtn{bottom:20px}}
+@media (prefers-reduced-motion:reduce){#heroIn{transform:translateX(-50%)!important}}
 
 /* calendar */
 .cal{padding:clamp(56px,9vh,96px) 0;border-top:1px solid var(--line)}
@@ -447,7 +448,7 @@ $("addForm").addEventListener("submit",async e=>{e.preventDefault();const ok=awa
  const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{threshold:.08});
  document.querySelectorAll(".cal .switch,.cal .areas,#list,.plan .wrap,footer .wrap").forEach(el=>{el.classList.add("rv");rv.observe(el)});}
 {/* letters fade away as they rise toward the top */
- const SEL=".hero .sub,.cal .switch,.cal .areas,.group h3,#list .row,.note,.photos h2,.plan h2,.plan p,.plan form > *,footer .wrap";
+ const SEL=".cal .switch,.cal .areas,.group h3,#list .row,.note,.photos h2,.plan h2,.plan p,.plan form > *,footer .wrap";
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!reduce){
   const bar=()=>document.querySelector(".bar").offsetHeight;
