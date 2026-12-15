@@ -86,7 +86,11 @@ button{cursor:pointer;background:none;border:0;padding:0}
    the title (z2) and the description/button (z3), so the espresso letters stay
    readable on the beige as it rises. */
 .cover{position:relative}
-.cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,var(--bg) 0 calc(var(--coverFade,0)*55%),rgba(239,231,218,.72) calc(var(--coverFade,0)*80%),rgba(239,231,218,0) calc(var(--coverFade,0)*108%))}
+.cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,var(--bg) 0 calc(var(--coverFade,0)*70%),rgba(239,231,218,.85) calc(var(--coverFade,0)*92%),rgba(239,231,218,0) calc(var(--coverFade,0)*118%))}
+/* legibility first: the small description is a touch heavier, and the letters
+   warm only slightly as the beige rises — still dark brown on beige, never pale */
+.hero .sub p{font-weight:600;color:color-mix(in srgb,#6a3b21 calc(var(--coverFade,0)*55%),var(--ink))}
+.hero h1{color:color-mix(in srgb,#6a3b21 calc(var(--coverFade,0)*40%),var(--ink))}
 
 /* calendar */
 .cal{padding:clamp(56px,9vh,96px) 0;border-top:1px solid var(--line)}
@@ -494,9 +498,11 @@ lang();posts();
 (()=>{/* dissolve the cover into the beige from the bottom as the page scrolls */
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const c=document.querySelector(".cover");if(!c)return;
+ const hero=c.closest(".hero")||c;
  let tk=false;
  const paint=()=>{tk=false;const h=c.offsetHeight||1;
-  c.style.setProperty("--coverFade",Math.min(1,Math.max(0,scrollY/(h*.8))).toFixed(3))};
+  /* fast enough that the beige is under the small description early in the scroll */
+  hero.style.setProperty("--coverFade",Math.min(1,Math.max(0,scrollY/(h*.62))).toFixed(3))};
  const queue=()=>{if(!tk){tk=true;requestAnimationFrame(paint)}};
  addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);paint()})();
 (()=>{const v=document.getElementById("coverVideo");if(!v||matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.connection?.saveData)return;
