@@ -162,6 +162,8 @@ form{display:grid;gap:18px}
 .msg{font-size:15px;display:none}.msg.show{display:block}
 .hp{position:absolute;left:-9999px}
 @media(max-width:860px){.plan .wrap{grid-template-columns:minmax(0,1fr)}}
+/* desktop only: title and description start at the top, level with the form */
+@media(min-width:861px){.plan .wrap{align-items:start}}
 
 /* footer */
 footer{padding:40px 0 48px}
@@ -216,6 +218,7 @@ details[open] summary{color:var(--ink)}
 .todayHead p{font-size:13px;color:var(--soft);max-width:none;opacity:1}
 .today .row{padding:12px 0}
 .todayNote,.filterState{font-size:13px;color:var(--soft);margin:10px 0 0}
+.todayRaceH{font-family:Anton,Archivo,sans-serif;font-stretch:75%;font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.05;margin:28px 0 4px;padding-top:18px;border-top:1px solid var(--ink)}
 .filterState{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap}
 .filterState button{font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);min-height:36px;color:var(--ink)}
 .regs .soon{cursor:default}
@@ -351,8 +354,8 @@ const RACES=[{"city":"Miami","date":"2026-12-19","distances":["5K"],"last_verifi
 
 
 const ES={abH:"Hecho en Miami. Por runners, para runners.",abP:"Meetpace nació de un problema simple: cada club publica sus corridas en un lugar distinto. Así que las pusimos todas en uno. No somos un club y nunca competimos con uno. Te mandamos al de ellos, revisamos los horarios cada semana y juntamos las carreras en un solo calendario.",follow:"Sigue a Meetpace en Instagram",legal:"Al apuntarte aceptas nuestra",privL:"Política de privacidad",privH:"Política de privacidad",privU:"Última actualización: diciembre de 2026",back:"Volver al calendario",nClubs:"Run clubs",nRaces:"Carreras",h1a:"Todas las corridas de Miami.",h1b:"Un solo lugar.",lead:"Todos los run clubs, cada semana, en Miami. Todas las carreras que vienen. Escoge tu zona y sal a correr. Broward y Palm Beach vienen pronto.",gClubs:"Run clubs",gRaces:"Carreras",tClubs:"Run clubs",tRaces:"Carreras",photoH:"De los clubs",planA:"El plan de la semana",planP:"Cada lunes, dónde correr esta semana. Cada viernes, el fin de semana. Alertas de carreras el día que abren inscripciones. Gratis.",fName:"Nombre",fEmail:"Email",fPhone:"WhatsApp (opcional)",cEmail:"Quiero recibir por email el plan semanal, alertas de carreras y novedades de Meetpace. Me puedo dar de baja cuando quiera.",cText:"Escríbanme por WhatsApp o texto. Pueden aplicar cargos. Responde STOP para salir.",send:"Mándame el plan",fWant:"¿Qué quieres recibir?",o1:"El plan de la semana + alertas de carreras",o2:"Solo alertas de carreras, cuando abren inscripciones",missing:"¿Falta un club o una carrera? Agrégalo",aName:"Club o carrera",aLink:"Instagram o página web",aWhen:"Día, hora y punto de encuentro",aSend:"Enviar",seeToday:"Ver las corridas de hoy",todayH:"Hoy en Miami"};
-const X={en:{all:"All",coming:"coming soon",reset:"Reset filters",showing:"Showing",clubRuns:"club runs",raceCount:"races",in:"in",details:"Details",signup:"Sign up",days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],today:"Today",verified:"Last verified Dec 14, 2026",miamiTime:"Miami time",meet:"Meet",start:"Start",checkClub:"Check club",seeReg:"See registration",none:"No club runs listed here yet.",noRace:"No races listed here yet.",showAll:"Show all Miami-Dade",noToday:"No verified club runs are listed for today. See the full week below, or check a club’s Instagram before heading out.",fullWeek:"See the full week",exception:"No run today",clubNote:"Meetpace points you to every active club; each club's own Instagram or page has the final word on times. Only clubs with a schedule confirmed in recent listings (mid-2026 to December 2026) are shown. Run Club Network usually pauses for the last two weeks of the year. Times and spots change, so check their page before you go.",raceNote:"Dates from race calendars and organizers. Past races drop off on their own. Confirm on the race page before you sign up.",ok:"You're in. The plan lands Monday.",okAdd:"Thank you. We'll check it and add it.",prev:"Preview only: nothing is saved here. Once the site is live on Netlify, every sign-up reaches you.",loc:"en-US"},
- es:{all:"Todos",coming:"pronto",reset:"Quitar filtros",showing:"Mostrando",clubRuns:"corridas de clubes",raceCount:"carreras",in:"en",details:"Detalles",signup:"Inscribirme",days:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],today:"Hoy",verified:"Última verificación: 14 dic 2026",miamiTime:"hora de Miami",meet:"Encuentro",start:"Salida",checkClub:"Revisa el club",seeReg:"Ver inscripción",none:"Todavía no hay run clubs aquí.",noRace:"Todavía no hay carreras aquí.",showAll:"Ver todo Miami-Dade",noToday:"No hay corridas de clubes verificadas para hoy. Mira la semana completa abajo o revisa el Instagram del club antes de salir.",fullWeek:"Ver la semana completa",exception:"Hoy no hay corrida",clubNote:"Meetpace te lleva a cada club activo; el Instagram o la página de cada club tiene la última palabra sobre los horarios. Solo mostramos clubs con horario confirmado en publicaciones recientes (de mediados de 2026 a diciembre de 2026). Run Club Network suele hacer una pausa las últimas dos semanas del año. Cambian de hora y lugar, así que revisa su página antes de ir.",raceNote:"Fechas de calendarios de carreras y organizadores. Las que ya pasaron se quitan solas. Confirma en la página de la carrera antes de inscribirte.",ok:"Listo. El plan te llega el lunes.",okAdd:"Gracias. Lo revisamos y lo agregamos.",prev:"Vista previa: aquí no se guarda nada. Cuando el sitio esté en Netlify, cada registro te llega.",loc:"es-US"}};
+const X={en:{all:"All",coming:"coming soon",reset:"Reset filters",showing:"Showing",clubRuns:"club runs",raceCount:"races",in:"in",details:"Details",signup:"Sign up",days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],today:"Today",racesToday:"Races today",verified:"Last verified Dec 14, 2026",miamiTime:"Miami time",meet:"Meet",start:"Start",checkClub:"Check club",seeReg:"See registration",none:"No club runs listed here yet.",noRace:"No races listed here yet.",showAll:"Show all Miami-Dade",noToday:"No verified club runs are listed for today. See the full week below, or check a club’s Instagram before heading out.",fullWeek:"See the full week",exception:"No run today",clubNote:"Meetpace points you to every active club; each club's own Instagram or page has the final word on times. Only clubs with a schedule confirmed in recent listings (mid-2026 to December 2026) are shown. Run Club Network usually pauses for the last two weeks of the year. Times and spots change, so check their page before you go.",raceNote:"Dates from race calendars and organizers. Past races drop off on their own. Confirm on the race page before you sign up.",ok:"You're in. The plan lands Monday.",okAdd:"Thank you. We'll check it and add it.",prev:"Preview only: nothing is saved here. Once the site is live on Netlify, every sign-up reaches you.",loc:"en-US"},
+ es:{all:"Todos",coming:"pronto",reset:"Quitar filtros",showing:"Mostrando",clubRuns:"corridas de clubes",raceCount:"carreras",in:"en",details:"Detalles",signup:"Inscribirme",days:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],today:"Hoy",racesToday:"Carreras hoy",verified:"Última verificación: 14 dic 2026",miamiTime:"hora de Miami",meet:"Encuentro",start:"Salida",checkClub:"Revisa el club",seeReg:"Ver inscripción",none:"Todavía no hay run clubs aquí.",noRace:"Todavía no hay carreras aquí.",showAll:"Ver todo Miami-Dade",noToday:"No hay corridas de clubes verificadas para hoy. Mira la semana completa abajo o revisa el Instagram del club antes de salir.",fullWeek:"Ver la semana completa",exception:"Hoy no hay corrida",clubNote:"Meetpace te lleva a cada club activo; el Instagram o la página de cada club tiene la última palabra sobre los horarios. Solo mostramos clubs con horario confirmado en publicaciones recientes (de mediados de 2026 a diciembre de 2026). Run Club Network suele hacer una pausa las últimas dos semanas del año. Cambian de hora y lugar, así que revisa su página antes de ir.",raceNote:"Fechas de calendarios de carreras y organizadores. Las que ya pasaron se quitan solas. Confirma en la página de la carrera antes de inscribirte.",ok:"Listo. El plan te llega el lunes.",okAdd:"Gracias. Lo revisamos y lo agregamos.",prev:"Vista previa: aquí no se guarda nada. Cuando el sitio esté en Netlify, cada registro te llega.",loc:"es-US"}};
 let L="en",fz="",view="clubs";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -392,14 +395,21 @@ function clubRow(c){
  <span class="w">${placeHtml(c.venue,c.address,c.city)}</span>
  <span class="ls">${c.instagram_url?`<a class="l" href="${esc(c.instagram_url)}" target="_blank" rel="noopener">${esc(c.instagram_handle||"Instagram")}</a>`:""}${source}</span></div>`;
 }
+function raceRow(x){const d=pd(x.date);
+ return `<div class="row"><span class="big">${d.getUTCDate()}<small>${esc(d.toLocaleDateString(X[L].loc,{timeZone:"UTC",weekday:"short"}))} · ${x.date.slice(0,4)}</small></span>
+   <span><span class="n">${esc(x.name)}</span><span class="m">${esc(x.time||X[L].seeReg)} · ${esc(x.distances.join(" · "))}</span>${x.status_note?`<span class="sold">${esc(raceNote(x))}</span>`:""}</span>
+   <span class="w">${placeHtml(x.venue,null,x.city)}</span>
+   <a class="l" href="${esc(x.official_url)}" target="_blank" rel="noopener">${X[L].signup}</a></div>`}
 function todayRuns(){
  const now=nyParts(),all=CLUBS.filter(c=>DAYN[c.day]===now.day).sort(clubSort);
  const off=all.filter(c=>now.iso==="2026-12-16"&&c.club==="Run Little Havana");
  const runs=all.filter(c=>!off.includes(c));
+ const raceToday=RACES.filter(r=>r.date===now.iso).sort((a,b)=>mins(a.time)-mins(b.time)||a.name.localeCompare(b.name));
  const date=pd(now.iso).toLocaleDateString(X[L].loc,{timeZone:"UTC",weekday:"long",month:"long",day:"numeric",year:"numeric"});
  $("todayMeta").textContent=`${date} · ${X[L].miamiTime} · ${X[L].verified}`;
  $("todayList").innerHTML=(runs.length?runs.map(clubRow).join(""):`<p class="todayNote">${X[L].noToday} <a href="#calendar" style="border-bottom:1px solid var(--ink)">${X[L].fullWeek}</a></p>`)
-  +off.map(c=>`<p class="todayNote">${esc(c.club)}: ${X[L].exception} — ${esc(c.public_note[L])}</p>`).join("");
+  +off.map(c=>`<p class="todayNote">${esc(c.club)}: ${X[L].exception} — ${esc(c.public_note[L])}</p>`).join("")
+  +(raceToday.length?`<h3 class="todayRaceH">${X[L].racesToday}</h3>`+raceToday.map(raceRow).join(""):"");
 }
 function filterValues(){return [...new Set((view==="clubs"?CLUBS.map(c=>c.zone):RACES.filter(r=>r.date>=nyParts().iso).map(r=>r.city)).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
 function areas(count){
@@ -427,11 +437,7 @@ function races(){
  areas(list.length);
  const months=[...new Set(list.map(r=>r.date.slice(0,7)))];
  $("list").innerHTML=months.length?months.map(m=>{const r=list.filter(x=>x.date.startsWith(m));
-  return `<div class="group"><h3>${esc(pd(m+"-01").toLocaleDateString(X[L].loc,{timeZone:"UTC",month:"long"}))}<small style="color:var(--soft)">${m.slice(0,4)}</small></h3><div>${r.map(x=>{const d=pd(x.date);
-   return `<div class="row"><span class="big">${d.getUTCDate()}<small>${esc(d.toLocaleDateString(X[L].loc,{timeZone:"UTC",weekday:"short"}))} · ${x.date.slice(0,4)}</small></span>
-   <span><span class="n">${esc(x.name)}</span><span class="m">${esc(x.time||X[L].seeReg)} · ${esc(x.distances.join(" · "))}</span>${x.status_note?`<span class="sold">${esc(raceNote(x))}</span>`:""}</span>
-   <span class="w">${placeHtml(x.venue,null,x.city)}</span>
-   <a class="l" href="${esc(x.official_url)}" target="_blank" rel="noopener">${X[L].signup}</a></div>`}).join("")}</div></div>`}).join(""):emptyHtml(X[L].noRace);
+  return `<div class="group"><h3>${esc(pd(m+"-01").toLocaleDateString(X[L].loc,{timeZone:"UTC",month:"long"}))}<small style="color:var(--soft)">${m.slice(0,4)}</small></h3><div>${r.map(raceRow).join("")}</div></div>`}).join(""):emptyHtml(X[L].noRace);
  $("note").textContent=X[L].raceNote;
 }
 function render(){todayRuns();view==="clubs"?clubs():races()}
