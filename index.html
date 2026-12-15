@@ -80,6 +80,14 @@ button{cursor:pointer;background:none;border:0;padding:0}
 @media(max-width:760px){#heroIn{top:16px}.hero .top{gap:12px}.hero h1{font-size:27px}.mark{width:80px}.cover video{height:calc(100svh - 72px);min-height:500px}.coverSub{min-height:500px}.hero .sub p{bottom:84px;font-size:14px;line-height:1.45;max-width:min(320px,calc(100% - 40px))}.hero .todayBtn{bottom:20px}}
 @media (prefers-reduced-motion:reduce){#heroIn{transform:translateX(-50%)!important}}
 
+/* on scroll the film dissolves from the bottom into the page's original beige;
+   a clean colour gradient only — no blur, no grain. At rest (--coverFade:0) it
+   paints nothing, so the cover starts complete and crisp. The layer sits below
+   the title (z2) and the description/button (z3), so the espresso letters stay
+   readable on the beige as it rises. */
+.cover{position:relative}
+.cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,var(--bg) 0 calc(var(--coverFade,0)*55%),rgba(239,231,218,.72) calc(var(--coverFade,0)*80%),rgba(239,231,218,0) calc(var(--coverFade,0)*108%))}
+
 /* calendar */
 .cal{padding:clamp(56px,9vh,96px) 0;border-top:1px solid var(--line)}
 .switch{display:flex;gap:clamp(16px,3.5vw,36px);flex-wrap:nowrap;align-items:stretch}
@@ -483,6 +491,14 @@ lang();posts();
 </script>
 
 <script>
+(()=>{/* dissolve the cover into the beige from the bottom as the page scrolls */
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=document.querySelector(".cover");if(!c)return;
+ let tk=false;
+ const paint=()=>{tk=false;const h=c.offsetHeight||1;
+  c.style.setProperty("--coverFade",Math.min(1,Math.max(0,scrollY/(h*.8))).toFixed(3))};
+ const queue=()=>{if(!tk){tk=true;requestAnimationFrame(paint)}};
+ addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);paint()})();
 (()=>{const v=document.getElementById("coverVideo");if(!v||matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.connection?.saveData)return;
 fetch("assets/key-biscayne-cover.mp4.b64").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{const b=atob(t.trim()),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);v.src=URL.createObjectURL(new Blob([a],{type:"video/mp4"}));return v.play()}).catch(()=>{})})();
 </script>
