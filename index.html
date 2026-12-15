@@ -75,7 +75,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .coverSub{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);width:100%;height:calc(100svh - 72px);min-height:520px;pointer-events:none}
 .hero .sub{margin:0;padding:0;border-top:0;display:block;opacity:1}
 .hero .sub p{position:absolute;left:clamp(20px,5vw,48px);top:calc(clamp(20px,4vh,40px) + clamp(38px,5.4vw,76px)*2 + 18px);max-width:32ch;opacity:1;font-weight:500;color:var(--ink)}
-.hero .todayBtn{position:absolute;right:clamp(20px,5vw,48px);bottom:28px;pointer-events:auto}
+.hero .todayBtn{position:absolute;right:clamp(20px,5vw,48px);bottom:28px;pointer-events:auto;background:rgba(239,231,218,.26);color:var(--ink);border:1px solid rgba(43,29,19,.6)}
+.hero .todayBtn:hover{background:rgba(239,231,218,.5);color:var(--ink)}
 @media(max-width:760px){#heroIn{top:16px}.hero .top{gap:12px}.hero h1{font-size:27px}.mark{width:80px}.cover video{height:calc(100svh - 72px);min-height:500px}.coverSub{min-height:500px}.hero .sub p{top:88px;font-size:14px;line-height:1.45;max-width:240px}.hero .todayBtn{bottom:20px}}
 @media (prefers-reduced-motion:reduce){#heroIn{transform:translateX(-50%)!important}}
 
