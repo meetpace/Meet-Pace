@@ -88,10 +88,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .cover{position:relative}
 .cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,var(--bg) 0 calc(var(--coverFade,0)*70%),rgba(239,231,218,.85) calc(var(--coverFade,0)*92%),rgba(239,231,218,0) calc(var(--coverFade,0)*118%))}
 /* legibility first: the small description is a touch heavier, and the letters
-   warm only slightly as the beige rises — still dark brown on beige, never pale.
-   A tight halo in the page's own beige keeps words readable when the runner
-   passes behind them; no box, and on the beige itself it disappears. */
-.hero .sub p{font-weight:600;color:color-mix(in srgb,#6a3b21 calc(var(--coverFade,0)*55%),var(--ink));text-shadow:0 0 1px rgba(239,231,218,.95),0 0 5px rgba(239,231,218,.78),0 0 12px rgba(239,231,218,.42)}
+   warm only slightly as the beige rises — still dark brown on beige, never pale. */
+.hero .sub p{font-weight:600;color:color-mix(in srgb,#6a3b21 calc(var(--coverFade,0)*55%),var(--ink))}
 .hero h1{color:color-mix(in srgb,#6a3b21 calc(var(--coverFade,0)*40%),var(--ink))}
 
 /* calendar */
