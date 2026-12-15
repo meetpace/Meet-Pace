@@ -183,6 +183,16 @@ details[open] summary{color:var(--ink)}
  .today{margin-top:18px;padding-top:12px}.today .row{padding:10px 0}
  .switch button{font-size:clamp(28px,9vw,44px)}
 }
+
+/* quiet sand movement, hero only: decorative, text never fades */
+.hero{position:relative;isolation:isolate;overflow:clip;padding:clamp(56px,10vh,112px) 0 clamp(56px,9vh,96px)}
+.hero::before,.hero::after{content:"";position:absolute;inset:-12% -6%;z-index:-1;pointer-events:none;will-change:transform}
+.hero::before{background:radial-gradient(ellipse 62% 42% at 78% 88%,rgba(169,77,43,.10),transparent 68%),radial-gradient(ellipse 55% 38% at 12% 8%,rgba(255,252,245,.55),transparent 70%);animation:sandDrift 26s ease-in-out infinite alternate}
+.hero::after{background-image:radial-gradient(rgba(43,29,19,.13) .7px,transparent .8px),radial-gradient(rgba(115,47,22,.10) .6px,transparent .7px);background-size:26px 26px,38px 38px;background-position:0 0,13px 19px;animation:sandGrains 38s linear infinite alternate}
+@keyframes sandDrift{from{transform:translate3d(-1.2%,.6%,0) scale(1)}to{transform:translate3d(1.4%,-1%,0) scale(1.04)}}
+@keyframes sandGrains{from{transform:translate3d(0,0,0)}to{transform:translate3d(18px,-10px,0)}}
+@media(max-width:760px){.hero{padding:36px 0 44px}.hero::after{background-size:30px 30px,44px 44px}}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none;will-change:auto}}
 </style>
 </head>
 <body>
