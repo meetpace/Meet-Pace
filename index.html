@@ -417,8 +417,8 @@ const hr=h=>{const[a,b]=h.split(":");const d=new Date();d.setHours(+a,+b);return
 const tH=c=>c.t?hr(c.t).replace(/\s?([AP]M)/," <small>$1</small>"):esc(X[L].tba);
 const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)},df=(d,o)=>d.toLocaleDateString(X[L].loc,o);
 const day0=()=>{const d=et();d.setHours(0,0,0,0);return d};
-/* Holiday breaks the clubs announced: Run Club Network skips the last two weeks of the year; Bearly Runners return Jan 6, 2027 */
-const paused=(c,d)=>c.a===A_BR?d<pd("2027-01-06")&&d>pd("2026-12-20")&&"restB":(c.url===RCN&&d.getMonth()===11&&d.getDate()>=18)&&"rest";
+/* Holiday breaks the clubs announced: Run Club Network skips the last two weeks of the year; Bearly Runners and Run Little Havana return Jan 6, 2027; Run Gables skips Dec 22–29 */
+const paused=(c,d)=>c.a===A_BR?d<pd("2027-01-06")&&d>pd("2026-12-20")&&"restB":c.ig==="runlittlehavana"?d<pd("2027-01-06")&&d>pd("2026-12-20")&&"restB":c.ig==="rungables"?d>=pd("2026-12-22")&&d<=pd("2026-12-29")&&"rest":(c.url===RCN&&d.getMonth()===11&&d.getDate()>=18)&&"rest";
 const dateFor=k=>{const d=day0();d.setDate(d.getDate()+(k-d.getDay()+7)%7);return d};
 const byT=(a,b)=>(a.t||"99").localeCompare(b.t||"99"),ahead=()=>RC.filter(r=>pd(r.dt)>=day0());
 const kOK=r=>!fk||(fk==="long"?/half|marathon|ultra|50K|16/i.test(r.k.join()):r.k.some(k=>k.startsWith(fk)));
